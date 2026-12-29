@@ -1,0 +1,29 @@
+{
+  "eos_id": "eos3b5e",
+  "slug": "molecular-weight",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "status": "no_training_set",
+  "caveat": "Nothing was trained: the output is the average molecular weight in g/mol, computed by RDKit from the atoms in the SMILES. Salts and counterions in the input are counted too.",
+  "licence_note": "No data was used, so no licence is recorded.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "mol_weight",
+      "status": "no_training_set",
+      "reason_code": "formula",
+      "reason": "Molecular weight, computed by RDKit (Descriptors.MolWt) as the sum of the average atomic weights of all atoms, hydrogens included; nothing is fitted.",
+      "evidence": "The model code only calls MolWt (https://github.com/ersilia-os/eos3b5e/blob/377363e58c7a8503fa6b0ca3f611c4e273e1224d/model/framework/code/main.py), and model/checkpoints holds only a README. RDKit 2022.9.5, the version set in https://github.com/ersilia-os/eos3b5e/blob/377363e58c7a8503fa6b0ca3f611c4e273e1224d/Dockerfile, sums the atomic weights in calcAMW (https://github.com/rdkit/rdkit/blob/723e05d46f4c91988622a4035433d016729e2ed2/Code/GraphMol/Descriptors/MolDescriptors.cpp#L22-L38). Adding up atomic weights by hand gives the stored values of the 3 example molecules.",
+      "confidence": "high",
+      "note": "An atom with an isotope label in the SMILES counts with the mass of that isotope."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
